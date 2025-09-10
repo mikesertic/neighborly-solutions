@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Neighborhood Solutions Test - How Communities Really Work</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #43cea2 0%, #185a9d 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: #e0e0e0;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #43cea2, #185a9d);
+            transition: width 0.5s ease;
+            width: 0%;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            color: #185a9d;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #43cea2;
+            padding-bottom: 10px;
+        }
+
+        h3 {
+            color: #555;
+            margin: 20px 0 15px 0;
+            font-size: 1.2em;
+        }
+
+        p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .scenario-box {
+            background: #f8f9fa;
+            border-left: 4px solid #43cea2;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 1.05em;
+        }
+
+        .concern-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .example-box {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .challenge-box {
+            background: #f8d7da;
+            border: 1px solid #dc3545;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .balance-box {
+            background: #d1ecf1;
+            border: 1px solid #17a2b8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+
+        .options {
+            margin: 20px 0;
+        }
+
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .option:hover {
+            border-color: #43cea2;
+            background: #f8f9fa;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            border-color: #185a9d;
+            background: #e7f0ff;
+            font-weight: 600;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .nav-btn {
+            padding: 10px 25px;
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.95em;
+            transition: transform 0.2s ease;
+        }
+
+        .nav-btn:hover:not(:disabled) {
+            transform: scale(1.05);
+            background: #5a6268;
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .nav-btn.primary {
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+        }
+
+        .results-header {
+            text-align: center;
+            padding: 30px;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .community-map {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #43cea2, #185a9d);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        @media (max-width: 600px) {
+            .content {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.5em;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        
+        <div class="content" id="mainContent">
+            <!-- Content will be dynamically inserted here -->
+        </div>
+    </div>
+
+    <script>
+        // Test state
+        const testState = {
+            currentIndex: 0,
+            history: ['intro'],
+            answers: {},
+            communityStrengths: [],
+            concerns: [],
+            willingToTry: [],
+            startTime: Date.now()
+        };
+
+        // Test sections with complete conditional logic
+        const sections = {
+            'intro': {
+                title: 'The Neighborhood Solutions Test',
+                subtitle: 'Discovering What Actually Works in Your Community',
+                content: `
+                    <p>This isn't about politics or ideology. It's about understanding how communities actually solve problems - and how they could solve more.</p>
+                    
+                    <div class="scenario-box">
+                        <strong>A Simple Observation:</strong><br>
+                        Your best experiences likely come from voluntary cooperation - friends helping during hard times, neighbors watching each other's kids, local businesses knowing your name, community groups fixing local problems.
+                        <br><br>
+                        Your worst experiences likely involve bureaucracy - DMV lines, permit offices, tax audits, HOA violations.
+                    </div>
+                    
+                    <p>This assessment explores how your community already works and what might work even better. There are no right or wrong answers - just honest reflection on what you've actually experienced.</p>
+                    
+                    <p><strong>Ready to explore what really makes communities thrive?</strong></p>
+                `,
+                options: [
+                    { text: 'Yes, let\'s explore', next: 'local_help' },
+                    { text: 'I\'m curious but skeptical', next: 'local_help' }
+                ]
+            },
+            'local_help': {
+                title: 'When Your Community Came Together',
+                content: `
+                    <div class="scenario-box">
+                        Think about a time when your community faced a challenge - maybe a natural disaster, a family in crisis, or a local problem that needed solving.
+                    </div>
+                    
+                    <p><strong>What actually happened? How did people respond?</strong></p>
+                `,
+                options: [
+                    { text: 'Neighbors immediately helped each other without being asked', next: 'gov_response', strength: 'mutual_aid' },
+                    { text: 'Local organizations and churches coordinated relief', next: 'gov_response', strength: 'civil_society' },
+                    { text: 'People waited for government/official help', next: 'gov_response', strength: 'dependent' },
+                    { text: 'It was chaos - everyone for themselves', next: 'gov_response', concern: 'coordination' }
+                ]
+            },
+            'gov_response': {
+                title: 'How Did Official Systems Perform?',
+                content: `
+                    <p>In that same situation (or similar ones you've experienced), how did government services perform compared to voluntary community efforts?</p>
+                    
+                    <div class="balance-box">
+                        <strong>Consider:</strong> Response time, effectiveness, understanding of local needs, flexibility, and actual results.
+                    </div>
+                `,
+                options: [
+                    { text: 'Government help was slow and bureaucratic; neighbors were faster', next: 'local_services' },
+                    { text: 'Both played important but different roles', next: 'mixed_approach' },
+                    { text: 'Government coordination was essential - volunteers alone couldn\'t handle it', next: 'gov_essential' },
+                    { text: 'Honestly, government response was more effective', next: 'gov_works' }
+                ]
+            },
+            'gov_works': {
+                title: 'When Government Works Well',
+                content: `
+                    <p>You've seen government respond effectively. That's worth exploring.</p>
+                    
+                    <div class="balance-box">
+                        <strong>What made government work in your case?</strong><br>
+                        • Professional training and equipment?<br>
+                        • Coordination across large areas?<br>
+                        • Resources individuals don't have?<br>
+                        • Legal authority to act?
+                    </div>
+                    
+                    <p>These are real advantages. The question is: do these benefits require coercion (taxes, mandates) or could they be achieved voluntarily?</p>
+                    
+                    <p><strong>Could the same results be achieved through voluntary cooperation with the right organization?</strong></p>
+                `,
+                options: [
+                    { text: 'Maybe, with proper organization and resources', next: 'local_services' },
+                    { text: 'For some things, but not this', next: 'mixed_approach' },
+                    { text: 'No, this specifically requires government authority', next: 'gov_essential' }
+                ]
+            },
+            'mixed_approach': {
+                title: 'Finding the Right Balance',
+                content: `
+                    <p>You see value in both voluntary and government action. That's a reasonable position.</p>
+                    
+                    <div class="scenario-box">
+                        <strong>Consider this spectrum:</strong><br>
+                        Some services might work better voluntarily (community events, local charity), while others might need coordination (highways, military defense).
+                    </div>
+                    
+                    <p><strong>If you had to choose, which services should be voluntary vs. government-run?</strong></p>
+                `,
+                options: [
+                    { text: 'Most daily services voluntary, only core functions government', next: 'local_services' },
+                    { text: 'About 50/50 split between voluntary and government', next: 'local_services' },
+                    { text: 'Most services government, voluntary for extras', next: 'gov_essential' }
+                ]
+            },
+            'gov_essential': {
+                title: 'Essential Government Functions',
+                content: `
+                    <p>You believe government is essential for many services. Let's examine why.</p>
+                    
+                    <div class="concern-box">
+                        <strong>Common reasons people see government as essential:</strong><br>
+                        • Free rider problem (everyone benefits but won't pay)<br>
+                        • Coordination at scale<br>
+                        • Protecting the vulnerable<br>
+                        • Preventing exploitation
+                    </div>
+                    
+                    <p>These are serious challenges. The question is whether force (taxation, mandates) is the only solution.</p>
+                    
+                    <p><strong>What's your biggest concern about voluntary alternatives?</strong></p>
+                `,
+                options: [
+                    { text: 'People won\'t contribute their fair share', next: 'local_services', concern: 'free_rider' },
+                    { text: 'Can\'t coordinate complex systems', next: 'local_services', concern: 'coordination' },
+                    { text: 'Vulnerable people will be abandoned', next: 'local_services', concern: 'safety_net' },
+                    { text: 'The powerful will exploit others', next: 'local_services', concern: 'exploitation' }
+                ]
+            },
+            'local_services': {
+                title: 'Services That Already Work',
+                content: `
+                    <div class="example-box">
+                        <strong>In many communities, these work great without government:</strong>
+                        • Volunteer fire departments (70% of US firefighters are volunteers)
+                        • Religious charity networks
+                        • Neighborhood watch programs
+                        • Community gardens
+                        • Little League and youth sports
+                        • Food banks and pantries
+                    </div>
+                    
+                    <p><strong>Which voluntary services work well in your area?</strong></p>
+                `,
+                options: [
+                    { text: 'Several of these work great here', next: 'expansion', strength: 'existing_voluntary' },
+                    { text: 'Some work, others need government support', next: 'expansion' },
+                    { text: 'Most require significant government funding/coordination', next: 'small_steps' },
+                    { text: 'I don\'t see many successful voluntary services', next: 'small_steps', concern: 'lack_voluntary' }
+                ]
+            },
+            'expansion': {
+                title: 'What Else Could Work This Way?',
+                content: `
+                    <p>Imagine your local government had severe budget cuts and couldn't provide certain services. Your community needs to figure out alternatives.</p>
+                    
+                    <div class="scenario-box">
+                        <strong>Which of these could your community handle through voluntary cooperation?</strong>
+                    </div>
+                `,
+                options: [
+                    { text: 'Parks and recreation (community-maintained spaces)', next: 'concerns', willing: 'parks' },
+                    { text: 'Education (co-ops, tutoring networks, apprenticeships)', next: 'concerns', willing: 'education' },
+                    { text: 'Elder care and support services', next: 'concerns', willing: 'elder_care' },
+                    { text: 'Honestly, very few things could work without government', next: 'small_steps', concern: 'skeptical' }
+                ]
+            },
+            'small_steps': {
+                title: 'Starting Small',
+                content: `
+                    <p>You're skeptical about voluntary solutions, and that's okay. Let's think smaller.</p>
+                    
+                    <div class="example-box">
+                        <strong>Even skeptics might agree these work better without government:</strong><br>
+                        • Neighborhood BBQs and block parties<br>
+                        • Helping an elderly neighbor with groceries<br>
+                        • Carpooling for kids' activities<br>
+                        • Tool sharing between neighbors<br>
+                        • Community yard sales
+                    </div>
+                    
+                    <p>These seem trivial, but they build the trust and connections that make larger cooperation possible.</p>
+                    
+                    <p><strong>Could your neighborhood handle slightly bigger challenges voluntarily?</strong></p>
+                `,
+                options: [
+                    { text: 'Yes, if we built more connections first', next: 'concerns' },
+                    { text: 'Maybe very specific, small projects', next: 'concerns' },
+                    { text: 'No, people are too busy/disconnected', next: 'concerns', concern: 'disconnection' }
+                ]
+            },
+            'concerns': {
+                title: 'Valid Concerns',
+                content: `
+                    <div class="concern-box">
+                        <strong>Let's be honest about real concerns:</strong><br>
+                        "Without government, won't the rich exploit workers, corporations poison the environment, and vulnerable people suffer?"
+                    </div>
+                    
+                    <p>These aren't crazy fears. History shows what happens with zero accountability.</p>
+                    
+                    <p><strong>What worries you most about reducing government involvement?</strong></p>
+                `,
+                options: [
+                    { text: 'Corporations would exploit workers without labor laws', next: 'corporate', concern: 'labor' },
+                    { text: 'Environmental destruction without EPA regulations', next: 'environment', concern: 'environment' },
+                    { text: 'The poor and disabled would have no safety net', next: 'safety', concern: 'safety_net' },
+                    { text: 'Violence and crime without police', next: 'crime', concern: 'security' }
+                ]
+            },
+            'corporate': {
+                title: 'The Corporate Power Problem',
+                content: `
+                    <div class="challenge-box">
+                        <strong>Fair point:</strong> Corporations have done terrible things - child labor, pollution, dangerous products.
+                    </div>
+                    
+                    <div class="balance-box">
+                        <strong>But consider:</strong><br>
+                        • Who gives corporations limited liability? (Government)<br>
+                        • Who bails them out when they fail? (Government)<br>
+                        • Who creates regulations that crush small competitors? (Government)<br>
+                        • Who grants them monopoly patents? (Government)
+                    </div>
+                    
+                    <p>Many corporate abuses are enabled by government protection from competition and consequences.</p>
+                    
+                    <p><strong>Without government protection, how would you hold bad companies accountable?</strong></p>
+                `,
+                options: [
+                    { text: 'Boycotts, reviews, and social pressure (like we do online)', next: 'transition' },
+                    { text: 'Private certification (like Underwriters Labs, organic labels)', next: 'transition' },
+                    { text: 'We\'d need some enforcement mechanism', next: 'transition' },
+                    { text: 'We couldn\'t - that\'s why we need government', next: 'transition' }
+                ]
+            },
+            'environment': {
+                title: 'Environmental Protection Without EPA',
+                content: `
+                    <div class="challenge-box">
+                        <strong>Valid concern:</strong> Companies dumped toxic waste in rivers, poisoned communities, and destroyed ecosystems before environmental laws.
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>But consider what already works:</strong><br>
+                        • Property rights lawsuits stopped pollution before EPA existed<br>
+                        • Consumer pressure created organic/sustainable markets<br>
+                        • Environmental groups buy land to preserve it<br>
+                        • Technology makes pollution visible (apps, sensors, social media)
+                    </div>
+                    
+                    <div class="balance-box">
+                        <strong>Note:</strong> The worst environmental disasters happened under government watch - Soviet Union, China, US military sites. Government often protects polluters from lawsuits.
+                    </div>
+                    
+                    <p><strong>How would your community handle a local polluter?</strong></p>
+                `,
+                options: [
+                    { text: 'Community pressure, boycotts, and public shaming', next: 'transition' },
+                    { text: 'Private lawsuits for property damage', next: 'transition' },
+                    { text: 'Environmental groups and voluntary standards', next: 'transition' },
+                    { text: 'We need regulatory enforcement', next: 'transition' }
+                ]
+            },
+            'safety': {
+                title: 'Caring for the Vulnerable',
+                content: `
+                    <div class="concern-box">
+                        <strong>Your concern is compassionate:</strong> What happens to disabled people, the elderly, orphans, and others who can't care for themselves?
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>How communities handled this before welfare:</strong><br>
+                        • Mutual aid societies (covered 30% of Americans)<br>
+                        • Religious charities (still provide most homeless services)<br>
+                        • Extended family networks<br>
+                        • Fraternal organizations (Elks, Shriners, etc.)<br>
+                        • Community funds for neighbors in crisis
+                    </div>
+                    
+                    <div class="balance-box">
+                        <strong>Consider:</strong> Government welfare often traps people in poverty (lose benefits if you earn too much). Voluntary aid can be flexible, personal, and include mentorship not just money.
+                    </div>
+                    
+                    <p><strong>Would your community let vulnerable neighbors suffer?</strong></p>
+                `,
+                options: [
+                    { text: 'No - our community would step up like always', next: 'transition' },
+                    { text: 'Most would be helped, but some might fall through cracks', next: 'transition' },
+                    { text: 'I\'m not confident voluntary charity is enough', next: 'transition' },
+                    { text: 'We need guaranteed government safety nets', next: 'transition' }
+                ]
+            },
+            'crime': {
+                title: 'Community Security Without Police',
+                content: `
+                    <div class="challenge-box">
+                        <strong>The fear is real:</strong> Without police, won't criminals run wild? What about violent gangs?
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Current reality:</strong><br>
+                        • Police solve only 2% of major crimes<br>
+                        • They arrive after crimes happen<br>
+                        • Many communities already self-police effectively<br>
+                        • Private security outnumbers police 3:1<br>
+                        • Most deterrence comes from community presence
+                    </div>
+                    
+                    <div class="scenario-box">
+                        <strong>Historical examples:</strong><br>
+                        • Mining towns hired private sheriffs<br>
+                        • Neighborhoods form watch groups<br>
+                        • Downtown business districts hire security<br>
+                        • Apartment complexes have private patrols<br>
+                        • Armed citizens stop mass shootings
+                    </div>
+                    
+                    <p><strong>How would your neighborhood handle security?</strong></p>
+                `,
+                options: [
+                    { text: 'Neighborhood watch and mutual protection', next: 'transition' },
+                    { text: 'Hire private security collectively', next: 'transition' },
+                    { text: 'Armed citizens and self-defense', next: 'transition' },
+                    { text: 'We need professional police forces', next: 'transition' }
+                ]
+            },
+            'transition': {
+                title: 'Gradual Transition, Not Revolution',
+                content: `
+                    <p>Nobody's suggesting we eliminate government tomorrow. That would be chaos.</p>
+                    
+                    <div class="scenario-box">
+                        <strong>A practical approach:</strong><br>
+                        1. Strengthen what already works (voluntary organizations)<br>
+                        2. Gradually expand their scope<br>
+                        3. Let government focus on truly essential functions<br>
+                        4. Reduce dependency over time<br>
+                        5. Keep what works, replace what doesn't
+                    </div>
+                    
+                    <p><strong>What's one area where you'd be willing to try more voluntary/local solutions?</strong></p>
+                `,
+                options: [
+                    { text: 'Local infrastructure (roads, parks, utilities)', next: 'security', willing: 'infrastructure' },
+                    { text: 'Education and childcare', next: 'security', willing: 'education' },
+                    { text: 'Health and mutual aid', next: 'security', willing: 'health' },
+                    { text: 'Business regulation and consumer protection', next: 'security', willing: 'regulation' },
+                    { text: 'I\'m not comfortable reducing government anywhere', next: 'security' }
+                ]
+            },
+            'security': {
+                title: 'The Security Question',
+                content: `
+                    <div class="concern-box">
+                        <strong>The biggest fear:</strong> "Without government, won't violent gangs take over?"
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Current reality check:</strong><br>
+                        • Police solve only 2% of major crimes<br>
+                        • Average response time: 10+ minutes<br>
+                        • Most neighborhoods are kept safe by residents knowing each other<br>
+                        • Private security already outnumbers police 3:1
+                    </div>
+                    
+                    <p>Most actual safety comes from community bonds, not police patrols.</p>
+                    
+                    <p><strong>What actually makes you feel safe in your neighborhood?</strong></p>
+                `,
+                options: [
+                    { text: 'Knowing my neighbors and looking out for each other', next: 'scale' },
+                    { text: 'A mix of community bonds and police presence', next: 'scale' },
+                    { text: 'Primarily police and official security', next: 'scale' },
+                    { text: 'I don\'t feel safe currently', next: 'unsafe_now', concern: 'current_unsafe' }
+                ]
+            },
+            'unsafe_now': {
+                title: 'When the Current System Fails',
+                content: `
+                    <p>You don't feel safe despite the current system. That's important.</p>
+                    
+                    <div class="challenge-box">
+                        <strong>If police and government aren't making you feel safe now, why expect more of the same to help?</strong>
+                    </div>
+                    
+                    <div class="scenario-box">
+                        <strong>Consider:</strong><br>
+                        • Your tax dollars fund police who don't protect you<br>
+                        • Laws don't stop criminals<br>
+                        • You can't rely on 911 response times<br>
+                        • You're already essentially on your own
+                    </div>
+                    
+                    <p><strong>What would actually make you feel safer?</strong></p>
+                `,
+                options: [
+                    { text: 'Stronger community connections and mutual support', next: 'scale' },
+                    { text: 'Right to effective self-defense', next: 'scale' },
+                    { text: 'Moving somewhere with better community', next: 'scale' },
+                    { text: 'More/better police and government', next: 'scale' }
+                ]
+            },
+            'scale': {
+                title: 'The Scale Problem',
+                content: `
+                    <div class="balance-box">
+                        <strong>A reasonable objection:</strong><br>
+                        "This might work in small towns, but what about cities? What about national defense? Interstate highways?"
+                    </div>
+                    
+                    <p>Fair questions. Some things do require large-scale coordination.</p>
+                    
+                    <div class="example-box">
+                        <strong>But consider what already scales without government:</strong><br>
+                        • Internet (built by voluntary standards bodies)<br>
+                        • Global shipping (private companies coordinate worldwide)<br>
+                        • Open source software (runs most of the internet)<br>
+                        • International trade (mostly private agreements)
+                    </div>
+                    
+                    <p><strong>Could voluntary networks handle large-scale coordination?</strong></p>
+                `,
+                options: [
+                    { text: 'Yes, technology makes this possible now', next: 'practical' },
+                    { text: 'For some things, but not everything', next: 'practical' },
+                    { text: 'Only with some oversight framework', next: 'practical' },
+                    { text: 'No, we need government for big challenges', next: 'practical_skeptic' }
+                ]
+            },
+            'practical': {
+                title: 'Starting Where You Are',
+                content: `
+                    <p>Forget theory. Let's be practical.</p>
+                    
+                    <div class="scenario-box">
+                        <strong>This week in your community, you could:</strong><br>
+                        • Join a mutual aid network<br>
+                        • Support a local business over a chain<br>
+                        • Help organize a neighborhood watch<br>
+                        • Participate in a community garden<br>
+                        • Volunteer for something you care about<br>
+                        • Start a skill-sharing group<br>
+                        • Create a local buy/sell/trade network
+                    </div>
+                    
+                    <p>Each small action builds community resilience and reduces government dependency.</p>
+                    
+                    <p><strong>What's one thing you'd actually be willing to try?</strong></p>
+                `,
+                options: [
+                    { text: 'I\'ll try one of these this month', next: 'results', action: 'committed' },
+                    { text: 'I\'m interested but need to think about it', next: 'results', action: 'interested' },
+                    { text: 'I already do several of these things', next: 'practical_active', action: 'active' },
+                    { text: 'I don\'t have time/interest for this', next: 'practical_busy', action: 'declined' }
+                ]
+            },
+            'practical_skeptic': {
+                title: 'Working Within Reality',
+                content: `
+                    <p>You believe government is necessary for big challenges. That's the current reality anyway.</p>
+                    
+                    <div class="balance-box">
+                        <strong>Even if you're right, we can still:</strong><br>
+                        • Build stronger communities alongside government<br>
+                        • Reduce dependency where possible<br>
+                        • Create backup systems for when government fails<br>
+                        • Push for more local control<br>
+                        • Increase voluntary participation
+                    </div>
+                    
+                    <p>Government doesn't have to be the first or only solution to every problem.</p>
+                    
+                    <p><strong>What's one area where community could do more, even with government still involved?</strong></p>
+                `,
+                options: [
+                    { text: 'Neighbor-to-neighbor support', next: 'results' },
+                    { text: 'Local problem-solving', next: 'results' },
+                    { text: 'Community preparedness', next: 'results' },
+                    { text: 'Nothing - government should handle it', next: 'results' }
+                ]
+            },
+            'practical_active': {
+                title: 'Taking It Further',
+                content: `
+                    <p>You're already building community. Here's how to expand:</p>
+                    
+                    <div class="example-box">
+                        <strong>Advanced community building:</strong><br>
+                        • Connect different voluntary groups<br>
+                        • Create resource-sharing networks<br>
+                        • Establish alternative dispute resolution<br>
+                        • Build parallel institutions<br>
+                        • Document what works for others to copy<br>
+                        • Mentor others in community organizing
+                    </div>
+                    
+                    <p><strong>What's your next step in community building?</strong></p>
+                `,
+                options: [
+                    { text: 'Connect existing groups for bigger impact', next: 'results' },
+                    { text: 'Start something new my community needs', next: 'results' },
+                    { text: 'Teach others what I\'ve learned', next: 'results' },
+                    { text: 'Keep doing what I\'m doing', next: 'results' }
+                ]
+            },
+            'practical_busy': {
+                title: 'Quick Wins for Busy People',
+                content: `
+                    <p>No time for meetings and organizing? Try these 5-minute actions:</p>
+                    
+                    <div class="example-box">
+                        <strong>Almost zero effort:</strong><br>
+                        • Wave to neighbors (builds connection)<br>
+                        • Buy from local shops (keeps money local)<br>
+                        • Leave positive online reviews (helps small business)<br>
+                        • Share tools with neighbors (builds trust)<br>
+                        • Join neighborhood social media group<br>
+                        • Say "thank you" to volunteers
+                    </div>
+                    
+                    <p>Small actions matter. Community isn't built in grand gestures but daily interactions.</p>
+                    
+                    <p><strong>Could you do one tiny thing?</strong></p>
+                `,
+                options: [
+                    { text: 'Yes, I could do these small things', next: 'results' },
+                    { text: 'Maybe occasionally', next: 'results' },
+                    { text: 'Honestly, probably not', next: 'results' }
+                ]
+            }
+        };
+
+        function init() {
+            testState.currentIndex = 0;
+            testState.history = ['intro'];
+            testState.answers = {};
+            testState.communityStrengths = [];
+            testState.concerns = [];
+            testState.willingToTry = [];
+            showSection('intro');
+        }
+
+        function showSection(sectionId) {
+            const section = sections[sectionId];
+            if (!section) {
+                calculateResults();
+                return;
+            }
+
+            updateProgress();
+
+            let html = `<div class="section active">`;
+            
+            if (section.title) {
+                html += `<h1>${section.title}</h1>`;
+            }
+            if (section.subtitle) {
+                html += `<h2>${section.subtitle}</h2>`;
+            }
+            
+            html += section.content;
+            
+            if (section.options) {
+                html += `<div class="options">`;
+                section.options.forEach((option, index) => {
+                    html += `<button class="option" onclick="handleOption('${sectionId}', ${index})">${option.text}</button>`;
+                });
+                html += `</div>`;
+            }
+            
+            html += `<div class="navigation">`;
+            html += `<button class="nav-btn" onclick="navigateBack()" ${testState.currentIndex === 0 ? 'disabled' : ''}>← Previous</button>`;
+            if (testState.answers[sectionId] !== undefined || sectionId === 'intro') {
+                html += `<button class="nav-btn primary" onclick="navigateNext()">Next →</button>`;
+            }
+            html += `</div>`;
+            
+            html += `</div>`;
+            
+            document.getElementById('mainContent').innerHTML = html;
+            window.scrollTo(0, 0);
+        }
+
+        function handleOption(sectionId, optionIndex) {
+            const section = sections[sectionId];
+            const option = section.options[optionIndex];
+            
+            testState.answers[sectionId] = optionIndex;
+            
+            // Track choices
+            if (option.strength) {
+                testState.communityStrengths.push(option.strength);
+            }
+            if (option.concern) {
+                testState.concerns.push(option.concern);
+            }
+            if (option.willing) {
+                testState.willingToTry.push(option.willing);
+            }
+            
+            // Update button states
+            const buttons = document.querySelectorAll('.option');
+            buttons.forEach((btn, idx) => {
+                btn.classList.toggle('selected', idx === optionIndex);
+            });
+            
+            // Enable next button
+            const navButtons = document.querySelector('.navigation');
+            if (navButtons && !navButtons.querySelector('.primary')) {
+                navButtons.innerHTML += `<button class="nav-btn primary" onclick="navigateNext()">Next →</button>`;
+            }
+        }
+
+        function navigateBack() {
+            if (testState.currentIndex > 0) {
+                testState.currentIndex--;
+                showSection(testState.history[testState.currentIndex]);
+            }
+        }
+
+        function navigateNext() {
+            const currentSection = testState.history[testState.currentIndex];
+            const section = sections[currentSection];
+            const answerIndex = testState.answers[currentSection];
+            
+            if (answerIndex !== undefined || currentSection === 'intro') {
+                const option = section.options[answerIndex] || section.options[0];
+                
+                if (option.next === 'results') {
+                    calculateResults();
+                } else if (option.next) {
+                    // Move to next section
+                    testState.currentIndex++;
+                    if (testState.currentIndex >= testState.history.length) {
+                        testState.history.push(option.next);
+                    } else {
+                        // Update history if we're navigating to a different section than before
+                        testState.history[testState.currentIndex] = option.next;
+                    }
+                    showSection(option.next);
+                }
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((testState.currentIndex + 1) / 15) * 100; // Approximate number of steps
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function calculateResults() {
+            // Analyze responses
+            const hasVoluntaryExperience = testState.communityStrengths.includes('mutual_aid') || 
+                                          testState.communityStrengths.includes('civil_society');
+            const isSkeptical = testState.concerns.includes('skeptical') || 
+                               testState.concerns.length > 2;
+            const isWilling = testState.willingToTry.length > 0;
+            
+            // Generate personalized insights
+            let communityType, approach, nextSteps;
+            
+            if (hasVoluntaryExperience && isWilling) {
+                communityType = 'Active Community Builder';
+                approach = 'Your community already demonstrates strong voluntary cooperation. You\'re ready to expand these successes.';
+                nextSteps = 'Focus on connecting existing voluntary organizations and gradually expanding their scope.';
+            } else if (hasVoluntaryExperience && !isWilling) {
+                communityType = 'Cautious Observer';
+                approach = 'You\'ve seen voluntary cooperation work but have valid concerns about scaling it up.';
+                nextSteps = 'Start with small experiments in areas where government performs poorly.';
+            } else if (!hasVoluntaryExperience && isWilling) {
+                communityType = 'Curious Explorer';
+                approach = 'You\'re open to voluntary solutions but haven\'t seen many successful examples yet.';
+                nextSteps = 'Connect with existing voluntary organizations in nearby communities to learn what works.';
+            } else {
+                communityType = 'Thoughtful Skeptic';
+                approach = 'You have significant concerns about voluntary solutions, and that\'s completely reasonable.';
+                nextSteps = 'Consider observing successful voluntary organizations without commitment. Question both government and voluntary approaches equally.';
+            }
+
+            // Build concerns summary
+            const concernsMap = {
+                'coordination': 'Coordination without central authority',
+                'labor': 'Worker exploitation',
+                'environment': 'Environmental protection',
+                'safety_net': 'Care for vulnerable populations',
+                'security': 'Crime and violence',
+                'current_unsafe': 'Current lack of safety',
+                'skeptical': 'General skepticism about voluntary solutions',
+                'lack_voluntary': 'Lack of visible voluntary organizations',
+                'free_rider': 'Free rider problem',
+                'exploitation': 'Power imbalances and exploitation',
+                'disconnection': 'Community disconnection'
+            };
+
+            // Display results
+            let html = `
+                <div class="section active">
+                    <h1>Your Community Solutions Profile</h1>
+                    
+                    <div class="results-header">
+                        <h2 style="color: white; border: none;">${communityType}</h2>
+                        <p style="margin: 0;">${approach}</p>
+                    </div>
+                    
+                    <div class="community-map">
+                        <h3>Your Community Strengths:</h3>
+                        <ul>
+                            ${testState.communityStrengths.length > 0 ? 
+                                testState.communityStrengths.map(s => `<li>${s.replace(/_/g, ' ').charAt(0).toUpperCase() + s.slice(1).replace(/_/g, ' ')}</li>`).join('') :
+                                '<li>Still discovering community strengths</li>'}
+                        </ul>
+                        
+                        <h3>Your Valid Concerns:</h3>
+                        <ul>
+                            ${testState.concerns.length > 0 ?
+                                testState.concerns.map(c => `<li>${concernsMap[c] || c}</li>`).join('') :
+                                '<li>Open to exploring possibilities</li>'}
+                        </ul>
+                        
+                        ${testState.willingToTry.length > 0 ? `
+                        <h3>Areas You\'d Consider Trying:</h3>
+                        <ul>
+                            ${testState.willingToTry.map(w => `<li>${w.replace(/_/g, ' ').charAt(0).toUpperCase() + w.slice(1).replace(/_/g, ' ')}</li>`).join('')}
+                        </ul>
+                        ` : ''}
+                    </div>
+                    
+                    <div class="balance-box">
+                        <h3>A Balanced Perspective:</h3>
+                        <p>Nobody has all the answers. Not government, not markets, not communities. The best solutions likely involve:</p>
+                        <ul>
+                            <li>Voluntary cooperation for most daily needs</li>
+                            <li>Market competition for goods and services</li>
+                            <li>Community bonds for safety and support</li>
+                            <li>Some coordination mechanism for genuine public goods</li>
+                            <li>Transition periods, not sudden changes</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="example-box">
+                        <h3>Your Next Steps: ${nextSteps}</h3>
+                        
+                        <p><strong>Practical actions for this week:</strong></p>
+                        <ul>
+                            <li>Identify one government service that frustrates you</li>
+                            <li>Research if any voluntary alternatives exist nearby</li>
+                            <li>Connect with one local mutual aid or community group</li>
+                            <li>Talk to neighbors about shared concerns</li>
+                            <li>Question whether "that's how it's always been done" is good enough</li>
+                        </ul>
+                    </div>
+                    
+                    ${testState.concerns.length > 0 ? `
+                    <div class="concern-box">
+                        <h3>Addressing Your Concerns:</h3>
+                        <p>Your concerns about ${testState.concerns.map(c => concernsMap[c]).join(', ')} are valid and important. Any transition toward more voluntary solutions must address these seriously, not dismiss them.</p>
+                        <p>The Self-Governors Academy explores how communities worldwide handle these challenges without coercion - not perfectly, but often better than government.</p>
+                    </div>
+                    ` : ''}
+                    
+                    <div class="button-group">
+                        <button class="btn" style="background: linear-gradient(135deg, #28a745, #20c997); font-size: 1.1em; padding: 15px 40px;" onclick="exploreMore('${communityType}')">
+                            Explore Community Solutions →
+                        </button>
+                        <button class="btn" onclick="shareResults('${communityType}')">Share Results</button>
+                        <button class="btn" onclick="location.reload()">Retake Assessment</button>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('mainContent').innerHTML = html;
+            document.getElementById('progressBar').style.width = '100%';
+        }
+
+        function exploreMore(type) {
+            const params = new URLSearchParams({
+                source: 'neighborhood-solutions',
+                type: type,
+                concerns: testState.concerns.join(','),
+                willing: testState.willingToTry.join(',')
+            });
+            
+            window.location.href = `https://self-governors-academy.com/explore?${params.toString()}`;
+        }
+
+        function shareResults(type) {
+            const text = `I'm a "${type}" on the Neighborhood Solutions Test. Exploring how communities can solve problems through voluntary cooperation: `;
+            const url = window.location.href;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Neighborhood Solutions Test',
+                    text: text,
+                    url: url
+                });
+            } else {
+                navigator.clipboard.writeText(text + url);
+                alert('Results copied to clipboard!');
+            }
+        }
+
+        // Initialize
+        window.addEventListener('load', init);
+    </script>
+</body>
+</html>
